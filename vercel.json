@@ -2,11 +2,11 @@
   "crons": [
     {
       "path": "/api/ingest",
-      "schedule": "0 */2 * * *"
+      "schedule": "0 5 * * *"
     },
     {
       "path": "/api/enrich",
-      "schedule": "15 */2 * * *"
+      "schedule": "30 5 * * *"
     },
     {
       "path": "/api/cve",
