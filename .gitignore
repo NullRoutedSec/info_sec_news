@@ -30,11 +30,16 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files — secrets stay out, .example templates are tracked
 .env*
+!.env.example
+!.env.local.example
 
 # vercel
 .vercel
+
+# Claude Code local config — contains permission grants, never commit
+.claude/
 
 # typescript
 *.tsbuildinfo

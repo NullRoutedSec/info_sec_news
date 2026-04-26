@@ -1,0 +1,20 @@
+{
+  "crons": [
+    {
+      "path": "/api/ingest",
+      "schedule": "0 */2 * * *"
+    },
+    {
+      "path": "/api/enrich",
+      "schedule": "15 */2 * * *"
+    },
+    {
+      "path": "/api/cve",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/briefing",
+      "schedule": "0 8 * * *"
+    }
+  ]
+}
