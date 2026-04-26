@@ -2,6 +2,8 @@
 
 > A cybersecurity intelligence dashboard with AI-powered threat enrichment, live CVE tracking, and an unapologetic CRT/hacker terminal aesthetic.
 
+**🔗 Live: https://info-sec-news.vercel.app**
+
 Built for security professionals and enthusiasts who want their threat intelligence served like a SOC briefing — not a generic news feed.
 
 ---

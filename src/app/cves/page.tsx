@@ -15,7 +15,7 @@ export default async function CvesPage() {
       .order("is_kev", { ascending: false })
       .order("cvss_score", { ascending: false, nullsFirst: false })
       .order("published_date", { ascending: false })
-      .limit(200);
+      .limit(500);
 
     if (!error && data) {
       cves = data as Cve[];

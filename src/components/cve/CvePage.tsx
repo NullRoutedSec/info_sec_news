@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useTheme } from "@/providers/ThemeProvider";
 import { clsx } from "clsx";
 import type { Cve, CveSeverity } from "@/types/cve";
 import { CveCard } from "./CveCard";
+import { Pagination } from "@/components/feed/Pagination";
 
 interface CvePageProps {
   cves: Cve[];
@@ -21,12 +22,15 @@ const SEVERITY_FILTERS: Array<{ id: SeverityFilter; label: string }> = [
   { id: "LOW", label: "Low" },
 ];
 
+const PAGE_SIZE = 20;
+
 export function CvePage({ cves }: CvePageProps) {
   const { resolvedTheme } = useTheme();
   const isCrt = resolvedTheme === "dark";
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
   const [kevFilter, setKevFilter] = useState<KevFilter>("all");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => {
     return cves.filter((cve) => {
@@ -48,6 +52,20 @@ export function CvePage({ cves }: CvePageProps) {
       return true;
     });
   }, [cves, severityFilter, kevFilter, search]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const start = (page - 1) * PAGE_SIZE;
+  const pageCves = filtered.slice(start, start + PAGE_SIZE);
+
+  // Reset to page 1 when filters/search change
+  useEffect(() => {
+    setPage(1);
+  }, [severityFilter, kevFilter, search]);
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const kevCount = cves.filter((c) => c.is_kev).length;
 
@@ -150,11 +168,18 @@ export function CvePage({ cves }: CvePageProps) {
               : "No matches for current filters."}
         </div>
       ) : (
-        <div className="space-y-3">
-          {filtered.map((cve) => (
-            <CveCard key={cve.id} cve={cve} />
-          ))}
-        </div>
+        <>
+          <div className="space-y-3">
+            {pageCves.map((cve) => (
+              <CveCard key={cve.id} cve={cve} />
+            ))}
+          </div>
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        </>
       )}
     </main>
   );
