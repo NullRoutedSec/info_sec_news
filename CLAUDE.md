@@ -7,7 +7,7 @@ A cybersecurity news aggregator with AI enrichment, CVE tracking, and a distinct
 - **Framework**: Next.js 14+ (App Router, TypeScript)
 - **Database**: Supabase (Postgres)
 - **Styling**: Tailwind CSS
-- **AI**: Claude API (@anthropic-ai/sdk)
+- **AI**: Gemini API (@google/genai, gemini-2.5-flash)
 - **Visualization**: D3.js
 - **Hosting**: Vercel
 
@@ -36,5 +36,5 @@ npm run lint     # ESLint
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anonymous key
 - `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (server-only)
-- `ANTHROPIC_API_KEY` — Claude API key
+- `GEMINI_API_KEY` — Google Gemini API key
 - `CRON_SECRET` — Auth header for cron endpoints
