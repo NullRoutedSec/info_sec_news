@@ -3,9 +3,10 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { enrichArticle } from "@/lib/ai/enrich";
 import { isAuthorizedCron } from "@/lib/auth";
 
-const BATCH_SIZE = 6;
-// gemini-2.5-flash free tier: 10 RPM. Pace 6 requests over ~50s = 7 RPM. Safe.
-const REQUEST_DELAY_MS = 8000;
+const BATCH_SIZE = 30;
+// gemini-2.5-flash free tier: 10 RPM. 6.5s spacing = ~9.2 RPM, fits under limit.
+// 30 calls × 6.5s ≈ 195s, well under Vercel's 300s maxDuration.
+const REQUEST_DELAY_MS = 6500;
 
 export const maxDuration = 300; // Allow up to 5 minutes for AI calls
 

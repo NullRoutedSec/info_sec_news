@@ -41,6 +41,9 @@ yarn-error.log*
 # Claude Code local config — contains permission grants, never commit
 .claude/
 
+# Playwright MCP testing snapshots
+.playwright-mcp/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
