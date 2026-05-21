@@ -28,8 +28,9 @@ export async function GET(request: NextRequest) {
     .limit(BATCH_SIZE);
 
   if (fetchError) {
+    console.error("[Enrich] Failed to fetch articles:", fetchError);
     return NextResponse.json(
-      { error: "Failed to fetch articles", details: fetchError.message },
+      { error: "Failed to fetch articles" },
       { status: 500 }
     );
   }
@@ -74,8 +75,9 @@ export async function GET(request: NextRequest) {
     } catch (error) {
       failed++;
       const message = error instanceof Error ? error.message : String(error);
-      errors.push({ id: article.id, error: message });
+      // Log full detail server-side, but don't echo provider/db internals in the response
       console.error(`[Enrich] Failed for ${article.id}:`, message);
+      errors.push({ id: article.id, error: "enrichment failed" });
     }
   }
 

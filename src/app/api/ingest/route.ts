@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
   if (error) {
     console.error("[Ingest] Supabase error:", error);
     return NextResponse.json(
-      { error: "Database insert failed", details: error.message },
+      { error: "Database insert failed" },
       { status: 500 }
     );
   }

@@ -80,7 +80,7 @@ export async function GET(request: NextRequest) {
   if (error) {
     console.error("[CVE] Supabase upsert failed:", error);
     return NextResponse.json(
-      { error: "Database upsert failed", details: error.message },
+      { error: "Database upsert failed" },
       { status: 500 }
     );
   }

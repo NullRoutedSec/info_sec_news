@@ -91,7 +91,7 @@ export async function GET(request: NextRequest) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("[Briefing] Generation failed:", message);
     return NextResponse.json(
-      { error: "Briefing generation failed", details: message },
+      { error: "Briefing generation failed" },
       { status: 500 }
     );
   }
