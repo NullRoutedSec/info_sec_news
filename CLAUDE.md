@@ -34,7 +34,7 @@ npm run lint     # ESLint
 
 ## Environment Variables
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anonymous key
-- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (server-only)
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase publishable (anon) key, browser/RSC reads
+- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (server-only, used by cron routes; bypasses RLS)
 - `GEMINI_API_KEY` — Google Gemini API key
 - `CRON_SECRET` — Auth header for cron endpoints
