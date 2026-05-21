@@ -1,5 +1,6 @@
 import type { RawArticle } from "@/types/feed";
 import type { FeedSource } from "@/types/feed";
+import { sanitizeHttpUrl } from "@/lib/safe-url";
 
 interface RedditPost {
   data: {
@@ -37,11 +38,13 @@ export async function fetchRedditFeed(source: FeedSource): Promise<RawArticle[]>
 
     return (data.data.children || [])
       .filter((post) => !post.data.is_self || post.data.selftext)
-      .map((post) => {
+      .map<RawArticle | null>((post) => {
         const { data: p } = post;
-        const articleUrl = p.is_self
+        const candidateUrl = p.is_self
           ? `https://www.reddit.com${p.permalink}`
           : p.url;
+        const articleUrl = sanitizeHttpUrl(candidateUrl);
+        if (!articleUrl) return null;
 
         const snippet = p.selftext
           ? p.selftext.slice(0, 500)
@@ -54,12 +57,10 @@ export async function fetchRedditFeed(source: FeedSource): Promise<RawArticle[]>
           author: p.author || null,
           published_at: new Date(p.created_utc * 1000).toISOString(),
           content_snippet: snippet,
-          image_url:
-            p.thumbnail && p.thumbnail.startsWith("http")
-              ? p.thumbnail
-              : null,
+          image_url: sanitizeHttpUrl(p.thumbnail),
         };
-      });
+      })
+      .filter((a): a is RawArticle => a !== null);
   } catch (error) {
     console.error(`[Reddit] Failed to fetch ${source.name}:`, error);
     return [];

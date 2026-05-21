@@ -6,6 +6,7 @@ import { clsx } from "clsx";
 import type { Article } from "@/types/article";
 import { getSeverity, getSeverityColor } from "@/types/article";
 import { SOURCE_COLORS } from "@/lib/feeds/sources";
+import { sanitizeHttpUrl } from "@/lib/safe-url";
 
 interface ArticleCardProps {
   article: Article;
@@ -43,9 +44,12 @@ export function ArticleCard({ article }: ArticleCardProps) {
     ? formatDistanceToNow(new Date(article.published_at), { addSuffix: true })
     : "unknown";
 
+  const safeUrl = sanitizeHttpUrl(article.url);
+  if (!safeUrl) return null;
+
   return (
     <a
-      href={article.url}
+      href={safeUrl}
       target="_blank"
       rel="noopener noreferrer"
       className={clsx(

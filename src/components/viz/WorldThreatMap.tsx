@@ -8,6 +8,7 @@ import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { useTheme } from "@/providers/ThemeProvider";
 import { clsx } from "clsx";
 import { getCountryCoords } from "@/lib/country-coords";
+import { isSafeHttpUrl } from "@/lib/safe-url";
 
 export interface ThreatBlip {
   id: string;
@@ -199,7 +200,12 @@ export function WorldThreatMap({
         .attr("fill", "transparent")
         .on("mouseenter", () => setHovered(blip))
         .on("mouseleave", () => setHovered(null))
-        .on("click", () => window.open(blip.url, "_blank"));
+        .on("click", () => {
+          // Defense in depth: even though URLs are sanitized at ingest,
+          // never hand window.open anything that isn't a vetted http(s) URL.
+          if (!isSafeHttpUrl(blip.url)) return;
+          window.open(blip.url, "_blank", "noopener,noreferrer");
+        });
     });
   }, [worldData, blips, width, height, isCrt]);
 

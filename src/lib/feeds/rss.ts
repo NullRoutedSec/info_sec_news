@@ -1,6 +1,7 @@
 import Parser from "rss-parser";
 import type { RawArticle } from "@/types/feed";
 import type { FeedSource } from "@/types/feed";
+import { sanitizeHttpUrl } from "@/lib/safe-url";
 
 const parser = new Parser({
   timeout: 10000,
@@ -36,12 +37,12 @@ export async function fetchRssFeed(source: FeedSource): Promise<RawArticle[]> {
 
       return {
         title: item.title?.trim() || "Untitled",
-        url: item.link || "",
+        url: sanitizeHttpUrl(item.link) || "",
         source: source.id,
         author: item.creator || item.author || null,
         published_at: item.isoDate || item.pubDate || null,
         content_snippet: truncate(cleanSnippet, 500),
-        image_url: item.enclosure?.url || null,
+        image_url: sanitizeHttpUrl(item.enclosure?.url),
       };
     }).filter((article) => article.url);
   } catch (error) {

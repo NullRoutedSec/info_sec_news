@@ -5,6 +5,7 @@ import { formatDistanceToNow } from "date-fns";
 import { clsx } from "clsx";
 import type { Cve } from "@/types/cve";
 import { SeverityBadge } from "./SeverityBadge";
+import { sanitizeHttpUrl } from "@/lib/safe-url";
 
 interface CveCardProps {
   cve: Cve;
@@ -139,9 +140,9 @@ export function CveCard({ cve }: CveCardProps) {
             ⚠ Patch by {dueDateText}
           </span>
         )}
-        {cve.refs && cve.refs.length > 0 && (
+        {cve.refs && cve.refs.length > 0 && sanitizeHttpUrl(cve.refs[0]) && (
           <a
-            href={cve.refs[0]}
+            href={sanitizeHttpUrl(cve.refs[0])!}
             target="_blank"
             rel="noopener noreferrer"
             className={clsx(
